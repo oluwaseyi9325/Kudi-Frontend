@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-paper: 255 255 255;
+  --color-surface: 240 237 229;
+  --color-surface-raised: 248 246 241;
+  --color-surface-line: 225 221 208;
+  --color-cream: 21 26 44;
+  --color-muted: 91 100 120;
+}
+
+:root.dark {
+  --color-paper: 5 7 13;
+  --color-surface: 19 27 46;
+  --color-surface-raised: 26 35 56;
+  --color-surface-line: 36 46 71;
+  --color-cream: 245 241 232;
+  --color-muted: 139 147 168;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: rgb(var(--color-paper));
+
+  font-family: 'Space Grotesk', sans-serif;
+  color: rgb(var(--color-cream));
+}
+
+/* Custom scrollbar for the phone frame */
+.kudi-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.kudi-scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-surface-line));
+  border-radius: 4px;
+}
+
+/* Visible keyboard focus, always */
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #E8A94D;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
